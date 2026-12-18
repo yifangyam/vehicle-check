@@ -1,8 +1,8 @@
 
 {
   "id": "/vehicle-check/",
-  "name": "Pengecekan Data Kendaraan",
-  "short_name": "Cek Kendaraan",
+  "name": "APLIKASI PENGECEKAN DATA KENDARAAN",
+  "short_name": "APEKA",
   "description": "Sistem Pengecekan Data Kendaraan PT. Yifang Asset Management",
   "start_url": "/vehicle-check/",
   "scope": "/vehicle-check/",
