@@ -1,19 +1,26 @@
+
 {
-  "id": "./",
-  "name": "Yifang Vehicle Checking",
+  "id": "/vehicle-check/",
+  "name": "YAPEKA Vehicle Checking",
   "short_name": "Vehicle Check",
-  "description": "Sistem pengecekan data kendaraan PT. Yifang",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Sistem Pengecekan Data Kendaraan PT. Yifang Asset Management",
+  "start_url": "/vehicle-check/",
+  "scope": "/vehicle-check/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#252b33",
   "theme_color": "#252b33",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/vehicle-check/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/vehicle-check/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
