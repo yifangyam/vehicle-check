@@ -1,0 +1,19 @@
+name = "vehicle-check-api"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+LARK_API_BASE = "https://open.larksuite.com"
+# Isi dengan origin GitHub Pages, contoh https://USERNAME.github.io
+ALLOWED_ORIGIN = "https://USERNAME.github.io"
+
+# Isi nama field sesuai header Lark Base (harus sama persis).
+FIELD_PLATE = "Nomor Polisi"
+FIELD_VEHICLE_TYPE = "Jenis Kendaraan"
+FIELD_ASSET_CODE = "Kode Aset"
+FIELD_HOLDER = "Nama Pemegang"
+FIELD_DIVISION = "Divisi"
+FIELD_PHONE = "Nomor Telepon"
+
+# Nomor telepon sengaja off untuk akses publik.
+SHOW_PHONE_PUBLICLY = "false"

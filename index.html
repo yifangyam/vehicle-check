@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pengecekan data kendaraan perusahaan">
+  <title>Vehicle Checking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="hero">
+    <div class="container">
+      <div class="brand">VEHICLE CHECKING</div>
+      <section class="intro">
+        <p class="eyebrow">VEHICLE INFORMATION SYSTEM</p>
+        <h1>PENGECEKAN DATA KENDARAAN</h1>
+        <p class="subtitle">Masukkan nomor polisi untuk mencari informasi kendaraan.</p>
+      </section>
+
+      <section class="search-card" aria-label="Form pencarian kendaraan">
+        <form id="search-form">
+          <label for="plate">Nomor Polisi</label>
+          <input id="plate" name="plate" type="text" placeholder="Contoh: A-3266-HT"
+                 autocomplete="off" maxlength="15" required>
+          <button id="search-button" type="submit">
+            <span class="button-label">CARI KENDARAAN</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <div id="result" class="result" role="status" aria-live="polite"></div>
+      </section>
+      <footer>Vehicle Checking System</footer>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
