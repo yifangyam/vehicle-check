@@ -1,4 +1,7 @@
+
 (() => {
+  const API_BASE_URL = "https://vehicle-check-api.it-yifang2.workers.dev";
+
   const form = document.getElementById("search-form");
   const input = document.getElementById("plate");
   const button = document.getElementById("search-button");
@@ -9,8 +12,7 @@
     jenis_kendaraan: "Jenis Kendaraan",
     kode_aset: "Kode Aset",
     nama_pemegang: "Nama Pemegang",
-    divisi: "Divisi",
-    nomor_telepon: "Nomor Telepon"
+    gedung_pt: "Gedung / PT"
   };
 
   function showMessage(message, type = "err") {
@@ -21,11 +23,34 @@
     result.appendChild(box);
   }
 
+  function showVehicle(vehicle) {
+    const list = document.createElement("dl");
+    list.className = "details";
+
+    Object.entries(labels).forEach(([key, label]) => {
+      const item = document.createElement("div");
+      item.className = "detail";
+
+      const term = document.createElement("dt");
+      term.textContent = label;
+
+      const description = document.createElement("dd");
+      description.textContent = vehicle[key] || "-";
+
+      item.append(term, description);
+      list.appendChild(item);
+    });
+
+    result.appendChild(list);
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const apiBase = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
-    if (!apiBase || apiBase.includes("GANTI-DENGAN")) {
-      showMessage("URL Cloudflare Worker belum diatur di config.js.");
+
+    const plate = input.value.trim();
+
+    if (!plate) {
+      showMessage("Silakan masukkan nomor polisi.");
       return;
     }
 
@@ -35,12 +60,16 @@
     result.replaceChildren();
 
     try {
-      const response = await fetch(`${apiBase}/api/search`, {
+      const response = await fetch(`${API_BASE_URL}/api/search`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plate: input.value })
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ plate })
       });
+
       const payload = await response.json();
+
       if (!response.ok || !payload.success) {
         showMessage(payload.message || "Data kendaraan tidak ditemukan.");
         return;
@@ -48,24 +77,30 @@
 
       const notice = document.createElement("div");
       notice.className = "message ok";
-      notice.textContent = "DATA KENDARAAN DITEMUKAN";
-      result.appendChild(notice);
 
-      const list = document.createElement("dl");
-      list.className = "details";
-      Object.entries(payload.data).forEach(([key, value]) => {
-        const item = document.createElement("div");
-        item.className = "detail";
-        const term = document.createElement("dt");
-        term.textContent = labels[key] || key;
-        const description = document.createElement("dd");
-        description.textContent = value || "-";
-        item.append(term, description);
-        list.appendChild(item);
-      });
-      result.appendChild(list);
-    } catch {
-      showMessage("Tidak dapat menghubungi server. Silakan coba lagi.");
+      if (payload.multiple && Array.isArray(payload.data)) {
+        notice.textContent =
+          "DITEMUKAN " + payload.data.length +
+          " DATA KENDARAAN DENGAN NOMOR POLISI YANG SAMA";
+        result.appendChild(notice);
+
+        payload.data.forEach((vehicle, index) => {
+          const heading = document.createElement("h3");
+          heading.textContent = "Data Kendaraan " + (index + 1);
+          result.appendChild(heading);
+          showVehicle(vehicle);
+        });
+      } else {
+        notice.textContent = "DATA KENDARAAN DITEMUKAN";
+        result.appendChild(notice);
+        showVehicle(payload.data);
+      }
+
+    } catch (error) {
+      console.error("Search error:", error);
+      showMessage(
+        "Tidak dapat menghubungi server. Silakan coba lagi."
+      );
     } finally {
       button.disabled = false;
       button.classList.remove("loading");
