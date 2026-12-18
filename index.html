@@ -5,17 +5,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pengecekan data kendaraan perusahaan">
+  <meta name="theme-color" content="#252b33">
+
   <title>PENGECEKAN PLAT KENDARAAN</title>
 
-  <link rel="stylesheet" href="style.css?v=4">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
+
 <body>
   <main class="hero">
     <div class="container">
 
       <section class="intro">
         <p class="eyebrow">VEHICLE INFORMATION SYSTEM</p>
+
         <h1>PENGECEKAN DATA KENDARAAN</h1>
+
         <p class="subtitle">
           Masukkan nomor polisi untuk mencari informasi kendaraan.
         </p>
@@ -23,7 +33,10 @@
 
       <section class="search-card" aria-label="Form pencarian kendaraan">
         <form id="search-form">
-          <label for="plate">Nomor Polisi (Gunakan - sebagai spasi dan pemisah huruf dan angka)</label>
+
+          <label for="plate">
+            Nomor Polisi (Gunakan - sebagai spasi dan pemisah huruf dan angka)
+          </label>
 
           <input
             id="plate"
@@ -39,6 +52,7 @@
             <span class="button-label">CARI KENDARAAN</span>
             <span class="spinner" aria-hidden="true"></span>
           </button>
+
         </form>
 
         <div
@@ -52,7 +66,8 @@
       <footer>
         <div class="footer-bottom">
           <p class="copyright">
-            Copyright © <script>document.write(new Date().getFullYear())</script> - PT. Yifang Asset Management
+            Copyright © <script>document.write(new Date().getFullYear())</script>
+            - PT. Yifang Asset Management
           </p>
         </div>
       </footer>
@@ -60,6 +75,23 @@
     </div>
   </main>
 
+  <!-- SCRIPT PENCARIAN KENDARAAN -->
   <script src="script.js?v=3"></script>
+
+  <!-- PWA SERVICE WORKER -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(registration => {
+            console.log("PWA berhasil didaftarkan:", registration.scope);
+          })
+          .catch(error => {
+            console.error("PWA registration failed:", error);
+          });
+      });
+    }
+  </script>
+
 </body>
 </html>
