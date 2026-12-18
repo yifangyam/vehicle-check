@@ -12,7 +12,8 @@
     jenis_kendaraan: "Jenis Kendaraan",
     kode_aset: "Kode Aset",
     nama_pemegang: "Nama Pemegang",
-    gedung_pt: "Gedung / PT"
+    gedung_pt: "Gedung / PT",
+    nomor_telepon: "Nomor Telepon"
   };
 
   function showMessage(message, type = "err") {
