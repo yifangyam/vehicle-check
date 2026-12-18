@@ -4,7 +4,8 @@
 }
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
   color: #20252b;
 }
 
@@ -175,26 +176,11 @@ button.loading .spinner {
   overflow-wrap: anywhere;
 }
 
-/* FOOTER */
 footer {
-  width: 100%;
-  margin-top: 26px;
-}
-
-.footer-bottom {
-  width: 100%;
-  background: #1c1c1c;
-  padding: 8px 12px;
-  border-radius: 3px;
-}
-
-.copyright {
-  margin: 0;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
   text-align: center;
+  color: #c5ccd3;
+  font-size: 12px;
+  margin-top: 26px;
 }
 
 @media (max-width: 500px) {
