@@ -1,8 +1,8 @@
 
 {
   "id": "/vehicle-check/",
-  "name": "YAPEKA Vehicle Checking",
-  "short_name": "Vehicle Check",
+  "name": "Pengecekan Data Kendaraan",
+  "short_name": "Cek Kendaraan",
   "description": "Sistem Pengecekan Data Kendaraan PT. Yifang Asset Management",
   "start_url": "/vehicle-check/",
   "scope": "/vehicle-check/",
