@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Yifang Vehicle Checking",
+  "short_name": "Vehicle Check",
+  "description": "Sistem pengecekan data kendaraan PT. Yifang",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#252b33",
+  "theme_color": "#252b33",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
