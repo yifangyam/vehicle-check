@@ -66,6 +66,49 @@ h1 {
   box-shadow: 0 18px 55px #0003;
 }
 
+/* TAB PENCARIAN */
+
+.search-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px;
+  background: #f1f2f4;
+  border-radius: 10px;
+}
+
+.search-tab {
+  width: 100%;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #68727c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.search-tab.active {
+  background: #b51220;
+  color: #fff;
+}
+
+.search-tab:hover:not(.active) {
+  background: #e5e7ea;
+}
+
+.search-tab:focus-visible {
+  outline: 3px solid #b5122040;
+  outline-offset: 2px;
+}
+
+/* INPUT */
+
 label {
   display: block;
   font-weight: 700;
@@ -85,11 +128,19 @@ input {
 }
 
 input:focus {
-  border-color: #198754;
-  box-shadow: 0 0 0 3px #19875420;
+  border-color: #b51220;
+  box-shadow: 0 0 0 3px #b5122020;
 }
 
-button {
+input::placeholder {
+  color: #a0a8b0;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+/* TOMBOL CARI */
+
+#search-button {
   width: 100%;
   margin-top: 14px;
   border: 0;
@@ -100,9 +151,14 @@ button {
   font-weight: 800;
   letter-spacing: .5px;
   cursor: pointer;
+  transition: background .2s ease;
 }
 
-button:disabled {
+#search-button:hover {
+  background: #12633f;
+}
+
+#search-button:disabled {
   opacity: .7;
   cursor: wait;
 }
@@ -119,7 +175,7 @@ button:disabled {
   animation: spin .7s linear infinite;
 }
 
-button.loading .spinner {
+#search-button.loading .spinner {
   display: inline-block;
 }
 
@@ -128,6 +184,8 @@ button.loading .spinner {
     transform: rotate(360deg);
   }
 }
+
+/* HASIL PENCARIAN */
 
 .result {
   margin-top: 18px;
@@ -183,6 +241,8 @@ footer {
   margin-top: 26px;
 }
 
+/* TAMPILAN HP */
+
 @media (max-width: 500px) {
   .brand {
     margin-bottom: 38px;
@@ -194,5 +254,10 @@ footer {
 
   .details {
     grid-template-columns: 1fr;
+  }
+
+  .search-tab {
+    font-size: 11px;
+    padding: 12px 5px;
   }
 }
