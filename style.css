@@ -1,9 +1,3 @@
-
-/* =====================================
-   YAPEKA VEHICLE CHECKING
-   Clean & User Friendly Design
-===================================== */
-
 * {
   box-sizing: border-box;
 }
@@ -38,7 +32,9 @@ body {
   background: var(--background);
 }
 
-/* HERO */
+/* =====================================
+   HERO / BACKGROUND
+===================================== */
 
 .hero {
   min-height: 100vh;
@@ -58,15 +54,9 @@ body {
   width: min(650px, 100%);
 }
 
-/* BRAND */
-
-.brand {
-  color: #FFFFFF;
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 1.6px;
-  margin: 0 0 58px;
-}
+/* =====================================
+   HEADER / LOGO YAPEKA
+===================================== */
 
 .intro {
   text-align: center;
@@ -74,26 +64,45 @@ body {
   margin-bottom: 28px;
 }
 
+.brand-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.brand-logo img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
 .eyebrow {
   font-size: 11px;
   letter-spacing: 2px;
   color: #D0D6DD;
   font-weight: 700;
+  margin: 0;
 }
 
 h1 {
   font-size: clamp(25px, 5vw, 36px);
   line-height: 1.18;
   margin: 10px 0;
+  font-weight: 800;
 }
 
 .subtitle {
   color: #DCE1E6;
   font-size: 14px;
   line-height: 1.6;
+  margin: 0;
 }
 
-/* SEARCH CARD */
+/* =====================================
+   SEARCH CARD
+===================================== */
 
 .search-card {
   background: var(--surface);
@@ -102,7 +111,9 @@ h1 {
   box-shadow: 0 18px 55px #0002;
 }
 
-/* TAB PENCARIAN */
+/* =====================================
+   TAB PENCARIAN
+===================================== */
 
 .search-tabs {
   display: grid;
@@ -148,7 +159,9 @@ h1 {
   outline-offset: 2px;
 }
 
-/* INPUT */
+/* =====================================
+   INPUT
+===================================== */
 
 label {
   display: block;
@@ -185,7 +198,9 @@ input::placeholder {
   letter-spacing: 0;
 }
 
-/* TOMBOL CARI */
+/* =====================================
+   TOMBOL CARI
+===================================== */
 
 #search-button {
   width: 100%;
@@ -218,7 +233,9 @@ input::placeholder {
   cursor: wait;
 }
 
-/* LOADING */
+/* =====================================
+   LOADING SPINNER
+===================================== */
 
 .spinner {
   display: none;
@@ -245,7 +262,9 @@ input::placeholder {
   }
 }
 
-/* HASIL PENCARIAN */
+/* =====================================
+   HASIL PENCARIAN
+===================================== */
 
 .result {
   margin-top: 24px;
@@ -274,7 +293,9 @@ input::placeholder {
   border-left: 4px solid var(--danger);
 }
 
-/* JUDUL SETIAP KENDARAAN */
+/* =====================================
+   JUDUL SETIAP KENDARAAN
+===================================== */
 
 .result h3 {
   background: var(--primary-soft);
@@ -291,7 +312,9 @@ input::placeholder {
   font-weight: 800;
 }
 
-/* DETAIL KENDARAAN */
+/* =====================================
+   DETAIL KENDARAAN
+===================================== */
 
 .details {
   display: grid;
@@ -299,8 +322,6 @@ input::placeholder {
   gap: 10px;
   margin-top: 12px;
 }
-
-/* KARTU DETAIL */
 
 .detail {
   background: var(--surface-soft);
@@ -344,7 +365,9 @@ input::placeholder {
   margin-bottom: 18px;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
   text-align: center;
@@ -354,7 +377,9 @@ footer {
   margin-top: 26px;
 }
 
-/* TAMPILAN HP */
+/* =====================================
+   TAMPILAN HP
+===================================== */
 
 @media (max-width: 500px) {
   .hero {
@@ -362,8 +387,13 @@ footer {
     align-items: flex-start;
   }
 
-  .brand {
-    margin-bottom: 38px;
+  .brand-logo {
+    margin-bottom: 12px;
+  }
+
+  .brand-logo img {
+    width: 66px;
+    height: 66px;
   }
 
   .search-card {
