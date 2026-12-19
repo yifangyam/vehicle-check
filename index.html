@@ -14,7 +14,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -27,29 +27,66 @@
         <h1>PENGECEKAN DATA KENDARAAN</h1>
 
         <p class="subtitle">
-          Masukkan nomor polisi untuk mencari informasi kendaraan.
+          Masukkan informasi kendaraan untuk melakukan pencarian.
         </p>
       </section>
 
       <section class="search-card" aria-label="Form pencarian kendaraan">
+
+        <!-- PILIHAN METODE PENCARIAN -->
+        <div class="search-tabs">
+          <button
+            type="button"
+            id="tab-plate"
+            class="search-tab active"
+            onclick="switchSearch('plate')">
+            NOMOR POLISI
+          </button>
+
+          <button
+            type="button"
+            id="tab-company"
+            class="search-tab"
+            onclick="switchSearch('company')">
+            GEDUNG / PT
+          </button>
+        </div>
+
+        <!-- FORM NOMOR POLISI -->
         <form id="search-form">
 
-          <label for="plate">
-            Nomor Polisi (Gunakan - sebagai spasi dan pemisah huruf dan angka)
-          </label>
+          <div id="plate-panel">
+            <label for="plate">
+              Nomor Polisi (Gunakan - sebagai pemisah huruf dan angka)
+            </label>
 
-          <input
-            id="plate"
-            name="plate"
-            type="text"
-            placeholder="Contoh: A-1234-BCD"
-            autocomplete="off"
-            maxlength="15"
-            required
-          >
+            <input
+              id="plate"
+              name="plate"
+              type="text"
+              placeholder="Contoh: A-1234-BCD"
+              autocomplete="off"
+              maxlength="15"
+            >
+          </div>
+
+          <!-- FORM GEDUNG / PT -->
+          <div id="company-panel" hidden>
+            <label for="company">
+              Nama Gedung / PT
+            </label>
+
+            <input
+              id="company"
+              name="company"
+              type="text"
+              placeholder="Contoh: YAM"
+              autocomplete="off"
+            >
+          </div>
 
           <button id="search-button" type="submit">
-            <span class="button-label">CARI KENDARAAN</span>
+            <span class="button-label">CARI</span>
             <span class="spinner" aria-hidden="true"></span>
           </button>
 
@@ -61,6 +98,7 @@
           role="status"
           aria-live="polite"
         ></div>
+
       </section>
 
       <footer>
@@ -76,7 +114,7 @@
   </main>
 
   <!-- SCRIPT PENCARIAN KENDARAAN -->
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 
   <!-- PWA SERVICE WORKER -->
   <script>
